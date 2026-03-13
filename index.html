@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HelloBooks – School Finance Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-dot"></div>
+          <div>
+            <h1>HelloBooks</h1>
+            <p>School Finance</p>
+          </div>
+        </div>
+
+        <nav class="nav-menu">
+          <button class="nav-item active" data-section="dashboard">Dashboard</button>
+          <button class="nav-item" data-section="students">Students</button>
+          <button class="nav-item" data-section="fees">Fees</button>
+          <button class="nav-item" data-section="expenses">Expenses</button>
+          <button class="nav-item" data-section="reports">Reports</button>
+          <button class="nav-item" data-section="ai-insights">AI Insights</button>
+          <button class="nav-item" data-section="settings">Settings</button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <p>Prototype v1.0</p>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div>
+            <h2 id="pageTitle">Dashboard</h2>
+            <p id="pageSubtitle">Real-time school finance analytics and AI-powered insights</p>
+          </div>
+          <div class="topbar-actions">
+            <button id="generateReportTop" class="btn btn-primary">Generate AI Financial Report</button>
+          </div>
+        </header>
+
+        <section id="dashboard" class="content-section active">
+          <div class="cards-grid" id="analyticsCards"></div>
+
+          <div class="charts-grid">
+            <article class="panel">
+              <div class="panel-head">
+                <h3>Monthly Fee Collection Chart</h3>
+              </div>
+              <canvas id="feeCollectionChart" width="760" height="300"></canvas>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <h3>Expense Distribution Chart</h3>
+              </div>
+              <canvas id="expenseDistributionChart" width="480" height="300"></canvas>
+            </article>
+          </div>
+
+          <div class="tables-grid">
+            <article class="panel">
+              <div class="panel-head">
+                <h3>Pending Fee Students</h3>
+              </div>
+              <div class="table-wrapper">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Name</th>
+                      <th>Class</th>
+                      <th>Pending</th>
+                      <th>Due Date</th>
+                      <th>Risk</th>
+                    </tr>
+                  </thead>
+                  <tbody id="pendingStudentsTable"></tbody>
+                </table>
+              </div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <h3>Recent Payments</h3>
+              </div>
+              <div class="table-wrapper">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Name</th>
+                      <th>Date</th>
+                      <th>Amount</th>
+                    </tr>
+                  </thead>
+                  <tbody id="recentPaymentsTable"></tbody>
+                </table>
+              </div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <h3>Recent Expenses</h3>
+              </div>
+              <div class="table-wrapper">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Name</th>
+                      <th>Category</th>
+                      <th>Date</th>
+                      <th>Amount</th>
+                    </tr>
+                  </thead>
+                  <tbody id="recentExpensesTable"></tbody>
+                </table>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="students" class="content-section">
+          <div class="section-tools">
+            <input type="search" id="studentSearch" placeholder="Search student name or class" />
+            <button id="sendReminderBtn" class="btn btn-secondary">Send Reminder</button>
+          </div>
+
+          <article class="panel">
+            <div class="panel-head">
+              <h3>Student Fee Management</h3>
+              <p>Sort columns by clicking headers</p>
+            </div>
+            <div class="table-wrapper large">
+              <table id="studentsTable">
+                <thead>
+                  <tr>
+                    <th data-sort="name">Student Name</th>
+                    <th data-sort="className">Class</th>
+                    <th data-sort="feeAmount">Fee Amount</th>
+                    <th data-sort="paidAmount">Paid Amount</th>
+                    <th data-sort="dueDate">Due Date</th>
+                    <th data-sort="status">Status</th>
+                    <th data-sort="risk">AI Risk</th>
+                  </tr>
+                </thead>
+                <tbody id="studentsTableBody"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <section id="fees" class="content-section">
+          <div class="cards-grid mini" id="feesCards"></div>
+          <article class="panel">
+            <div class="panel-head">
+              <h3>Fee Collection Snapshot</h3>
+            </div>
+            <canvas id="feesSnapshotChart" width="1100" height="320"></canvas>
+          </article>
+        </section>
+
+        <section id="expenses" class="content-section">
+          <div class="expense-layout">
+            <article class="panel">
+              <div class="panel-head">
+                <h3>Add Expense</h3>
+              </div>
+              <form id="expenseForm" class="form-grid">
+                <input id="expenseName" type="text" placeholder="Expense Name" required />
+                <select id="expenseCategory" required>
+                  <option value="">Select Category</option>
+                  <option>Electricity</option>
+                  <option>Maintenance</option>
+                  <option>Stationery</option>
+                  <option>Staff Salary</option>
+                  <option>Transport</option>
+                </select>
+                <input id="expenseAmount" type="number" min="1" placeholder="Amount" required />
+                <input id="expenseDate" type="date" required />
+                <button class="btn btn-primary" type="submit">Add Expense</button>
+              </form>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <h3>Smart Accounting Input (AI Simulation)</h3>
+              </div>
+              <div class="smart-input-box">
+                <input id="smartInput" type="text" placeholder="Example: Add electricity expense 8000" />
+                <button id="smartParseBtn" class="btn btn-secondary">Parse & Add</button>
+              </div>
+              <p class="hint">Understands expense category keywords and amount from text.</p>
+            </article>
+          </div>
+
+          <article class="panel">
+            <div class="panel-head">
+              <h3>Expense Records</h3>
+              <p id="expenseTotalText"></p>
+            </div>
+            <div class="table-wrapper large">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Category</th>
+                    <th>Amount</th>
+                    <th>Date</th>
+                  </tr>
+                </thead>
+                <tbody id="expensesTableBody"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <section id="reports" class="content-section">
+          <article class="panel">
+            <div class="panel-head">
+              <h3>AI Financial Report</h3>
+              <button id="generateReportBtn" class="btn btn-primary">Generate AI Financial Report</button>
+            </div>
+            <div id="reportPanel" class="report-panel"></div>
+          </article>
+        </section>
+
+        <section id="ai-insights" class="content-section">
+          <div class="cards-grid mini" id="aiCards"></div>
+          <article class="panel">
+            <div class="panel-head">
+              <h3>AI Insight Highlights</h3>
+            </div>
+            <ul id="insightsList" class="insights-list"></ul>
+          </article>
+        </section>
+
+        <section id="settings" class="content-section">
+          <article class="panel">
+            <div class="panel-head">
+              <h3>Settings</h3>
+            </div>
+            <p class="hint">This is a prototype view for future configuration controls.</p>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
